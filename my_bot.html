@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'><title>MyHSXBot</title>
+</head>
+<body>
+<h2>MyHSXBot</h2>
+<div id='bot_output' style='border:1px solid #ccc;padding:10px;width:400px;height:200px;overflow:auto;margin-bottom:10px;'></div>
+<input id='bot_input' type='text' style='width:300px;'>
+<button id='bot_send'>Send</button>
+<script type='module' src='hsx-runtime.js'></script>
+<script type='module'>
+const hsx = new HSXRuntime();
+hsx.loadFromText(`hsx security on`);
+
+document.getElementById('bot_send').onclick = async function() {
+    const input = document.getElementById('bot_input').value;
+    if(!input) return;
+    const output = document.getElementById('bot_output');
+    output.innerHTML += '<div><b>You:</b> ' + input + '</div>';
+
+    // HSX JS block response
+    await hsx.execute(`{js
+        const reply = 'Bot received: ' + '` + input + `';
+        document.getElementById('bot_output').innerHTML += '<div><b>Bot:</b> ' + reply + '</div>';
+    }`);
+
+    document.getElementById('bot_input').value='';
+};
+
+</script>
+</body></html>
